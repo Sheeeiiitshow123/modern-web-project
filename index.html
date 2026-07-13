@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Makes the webpage responsive on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Modern Web Development</title>
+
+    <!-- Bootstrap CSS Framework -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <style>
+        /*
+        Makes the page fill the entire screen.
+        The footer is pushed to the bottom using flexbox.
+        */
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex: 1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header and Navigation -->
+    <header>
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+            <div class="container">
+
+                <a class="navbar-brand fw-bold" href="#">ModernWeb</a>
+
+                <!-- Mobile navigation button -->
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#mainNavigation"
+                    aria-controls="mainNavigation"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Navigation links -->
+                <div class="collapse navbar-collapse" id="mainNavigation">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="#home">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main id="home" class="d-flex align-items-center py-5">
+        <div class="container">
+            <div class="row align-items-center g-4">
+
+                <section class="col-12 col-lg-7">
+                    <p class="text-primary fw-semibold mb-2">
+                        Front-End Development
+                    </p>
+
+                    <h1 class="display-4 fw-bold">
+                        Building Modern Websites
+                    </h1>
+
+                    <p class="lead text-secondary">
+                        Modern web development focuses on creating websites that
+                        are responsive, accessible, fast, and easy to use on
+                        different devices.
+                    </p>
+
+                    <p>
+                        Developers use HTML to structure content, CSS to control
+                        design, and JavaScript to add interactive features.
+                        Frameworks such as Bootstrap make development faster by
+                        providing reusable components and responsive layout tools.
+                    </p>
+
+                    <a href="#about" class="btn btn-primary btn-lg">
+                        Learn More
+                    </a>
+                </section>
+
+                <section id="about" class="col-12 col-lg-5">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body p-4">
+                            <h2 class="h4 card-title">Why Responsive Design?</h2>
+
+                            <p class="card-text">
+                                Responsive design allows a webpage to adjust its
+                                layout based on the size of the user's screen.
+                                This improves readability and usability on mobile
+                                phones, tablets, laptops, and desktop computers.
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-dark text-white text-center py-3">
+        <div class="container">
+            <p class="mb-0">
+                &copy; 2026 ModernWeb. Created for a front-end development project.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript for the mobile navigation button -->
+    <script
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+</body>
+</html>
