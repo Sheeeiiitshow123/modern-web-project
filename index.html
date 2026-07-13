@@ -3,30 +3,67 @@
 <head>
     <meta charset="UTF-8">
 
-    <!-- Makes the webpage responsive on phones and tablets -->
+    <!-- Makes the page responsive on phones and tablets -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Modern Web Development</title>
 
     <!-- Bootstrap CSS Framework -->
     <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet"
     >
 
     <style>
-        /*
-        Makes the page fill the entire screen.
-        The footer is pushed to the bottom using flexbox.
-        */
+        /* Makes the page fill the entire browser window */
         body {
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            background-color: #f8f9fa;
         }
 
+        /* Pushes the footer to the bottom */
         main {
             flex: 1;
+        }
+
+        /* Hero section styling */
+        .hero-section {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: white;
+            border-radius: 0 0 30px 30px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.2rem, 7vw, 4.5rem);
+        }
+
+        /* Information card styling */
+        .info-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.15) !important;
+        }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #e7f1ff;
+            color: #0d6efd;
+            border-radius: 12px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        footer {
+            margin-top: auto;
         }
     </style>
 </head>
@@ -35,10 +72,12 @@
 
     <!-- Header and Navigation -->
     <header>
-        <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+        <nav class="navbar navbar-expand-md navbar-dark bg-dark shadow">
             <div class="container">
 
-                <a class="navbar-brand fw-bold" href="#">ModernWeb</a>
+                <a class="navbar-brand fw-bold" href="#home">
+                    ModernWeb
+                </a>
 
                 <!-- Mobile navigation button -->
                 <button
@@ -55,17 +94,29 @@
 
                 <!-- Navigation links -->
                 <div class="collapse navbar-collapse" id="mainNavigation">
-                    <ul class="navbar-nav ms-auto">
+                    <ul class="navbar-nav ms-auto text-center">
                         <li class="nav-item">
-                            <a class="nav-link active" href="#home">Home</a>
+                            <a class="nav-link active" href="#home">
+                                Home
+                            </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="#about">About</a>
+                            <a class="nav-link" href="#about">
+                                About
+                            </a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="#contact">Contact</a>
+                            <a class="nav-link" href="#features">
+                                Features
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">
+                                Contact
+                            </a>
                         </li>
                     </ul>
                 </div>
@@ -75,68 +126,198 @@
     </header>
 
     <!-- Main Content -->
-    <main id="home" class="d-flex align-items-center py-5">
-        <div class="container">
-            <div class="row align-items-center g-4">
+    <main>
 
-                <section class="col-12 col-lg-7">
-                    <p class="text-primary fw-semibold mb-2">
-                        Front-End Development
-                    </p>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section py-5">
+            <div class="container py-4">
+                <div class="row align-items-center g-5">
 
-                    <h1 class="display-4 fw-bold">
-                        Building Modern Websites
-                    </h1>
+                    <div class="col-12 col-lg-7 text-center text-lg-start">
 
-                    <p class="lead text-secondary">
-                        Modern web development focuses on creating websites that
-                        are responsive, accessible, fast, and easy to use on
-                        different devices.
-                    </p>
+                        <span class="badge bg-light text-primary px-3 py-2 mb-3">
+                            Front-End Development
+                        </span>
 
-                    <p>
-                        Developers use HTML to structure content, CSS to control
-                        design, and JavaScript to add interactive features.
-                        Frameworks such as Bootstrap make development faster by
-                        providing reusable components and responsive layout tools.
-                    </p>
+                        <h1 class="hero-title fw-bold mb-3">
+                            Building Modern Websites
+                        </h1>
 
-                    <a href="#about" class="btn btn-primary btn-lg">
-                        Learn More
-                    </a>
-                </section>
+                        <p class="lead mb-4">
+                            Modern web development focuses on creating websites
+                            that are responsive, accessible, fast, and easy to
+                            use on phones, tablets, laptops, and desktop computers.
+                        </p>
 
-                <section id="about" class="col-12 col-lg-5">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body p-4">
-                            <h2 class="h4 card-title">Why Responsive Design?</h2>
+                        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center justify-content-lg-start">
+                            <a
+                                href="#about"
+                                class="btn btn-light btn-lg px-4"
+                            >
+                                Learn More
+                            </a>
 
-                            <p class="card-text">
-                                Responsive design allows a webpage to adjust its
-                                layout based on the size of the user's screen.
-                                This improves readability and usability on mobile
-                                phones, tablets, laptops, and desktop computers.
-                            </p>
+                            <a
+                                href="#features"
+                                class="btn btn-outline-light btn-lg px-4"
+                            >
+                                View Features
+                            </a>
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 col-lg-5">
+                        <div class="card border-0 shadow-lg rounded-4">
+                            <div class="card-body text-dark p-4 p-md-5">
+
+                                <h2 class="h3 fw-bold text-primary">
+                                    Modern Development
+                                </h2>
+
+                                <p class="text-secondary">
+                                    Developers use HTML to structure content,
+                                    CSS to control design, and JavaScript to add
+                                    interactive features.
+                                </p>
+
+                                <p class="mb-0">
+                                    Frameworks such as Bootstrap provide reusable
+                                    components and responsive layout tools that
+                                    make website development faster and more
+                                    consistent.
+                                </p>
+
+                            </div>
                         </div>
                     </div>
-                </section>
 
+                </div>
             </div>
-        </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-5">
+            <div class="container">
+                <div class="row justify-content-center text-center">
+
+                    <div class="col-12 col-lg-8">
+                        <p class="text-primary fw-semibold mb-2">
+                            ABOUT THE WEB
+                        </p>
+
+                        <h2 class="display-6 fw-bold">
+                            What Is Modern Web Development?
+                        </h2>
+
+                        <p class="lead text-secondary mt-3">
+                            Modern web development combines clean code,
+                            responsive design, accessibility, performance, and
+                            user-friendly interfaces to create websites that
+                            work properly across different devices.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features" class="pb-5">
+            <div class="container">
+
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-4">
+                        <div class="card info-card h-100 border-0 shadow-sm rounded-4">
+                            <div class="card-body p-4">
+
+                                <div class="feature-icon mb-3">
+                                    1
+                                </div>
+
+                                <h3 class="h5 fw-bold">
+                                    Responsive Design
+                                </h3>
+
+                                <p class="text-secondary mb-0">
+                                    The layout automatically adjusts to different
+                                    screen sizes using Bootstrap's responsive grid
+                                    and utility classes.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card info-card h-100 border-0 shadow-sm rounded-4">
+                            <div class="card-body p-4">
+
+                                <div class="feature-icon mb-3">
+                                    2
+                                </div>
+
+                                <h3 class="h5 fw-bold">
+                                    Reusable Components
+                                </h3>
+
+                                <p class="text-secondary mb-0">
+                                    Bootstrap provides ready-made navigation bars,
+                                    buttons, cards, spacing tools, and other useful
+                                    interface components.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-md-4">
+                        <div class="card info-card h-100 border-0 shadow-sm rounded-4">
+                            <div class="card-body p-4">
+
+                                <div class="feature-icon mb-3">
+                                    3
+                                </div>
+
+                                <h3 class="h5 fw-bold">
+                                    Mobile-First Layout
+                                </h3>
+
+                                <p class="text-secondary mb-0">
+                                    The webpage is designed for smaller screens
+                                    first and expands into a wider layout on
+                                    tablets and computers.
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Footer -->
-    <footer id="contact" class="bg-dark text-white text-center py-3">
+    <footer id="contact" class="bg-dark text-white text-center py-4">
         <div class="container">
-            <p class="mb-0">
+
+            <p class="fw-bold mb-1">
+                ModernWeb
+            </p>
+
+            <p class="text-white-50 mb-0">
                 &copy; 2026 ModernWeb. Created for a front-end development project.
             </p>
+
         </div>
     </footer>
 
     <!-- Bootstrap JavaScript for the mobile navigation button -->
     <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js">
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
     </script>
 
 </body>
